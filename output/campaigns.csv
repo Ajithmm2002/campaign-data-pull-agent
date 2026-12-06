@@ -1,0 +1,2 @@
+customer_id,account,campaign_id,campaign,status,channel,bidding,start,daily_budget_inr,impressions,clicks,cost_inr,conversions,ctr,avg_cpc,ad_group,ad_id,ad_type,ad_status,final_url
+1808000050,Test Client,24602730371,Search-1,ENABLED,SEARCH,MAXIMIZE_CONVERSIONS,2026-12-06 22:11:48,100,0,0,0,0,0,0,Ad group 1,833834158920,RESPONSIVE_SEARCH_AD,ENABLED,https://example.com

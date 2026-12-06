@@ -1,0 +1,7 @@
+# OAuth client secret and sign-in state: never commit
+client_secret*.json
+scripts/pkce_state.json
+application_default_credentials.json
+
+.DS_Store
+__pycache__/

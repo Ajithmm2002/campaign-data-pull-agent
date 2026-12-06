@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "google-ads": {
+      "command": "pipx",
+      "args": ["run", "--spec", "google-ads-mcp==0.0.6", "google-ads-mcp"],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "YOUR_GCP_PROJECT_ID",
+        "GOOGLE_ADS_LOGIN_CUSTOMER_ID": "YOUR_MANAGER_ID_NO_DASHES"
+      }
+    }
+  }
+}

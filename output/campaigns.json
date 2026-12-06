@@ -1,0 +1,45 @@
+{
+  "accessible": [
+    "5673051621",
+    "3588204647"
+  ],
+  "clients": [
+    {
+      "customer_client.id": 3588204647,
+      "customer_client.descriptive_name": "Test Business",
+      "customer_client.manager": true,
+      "customer_client.test_account": true,
+      "customer_client.status": "CLOSED"
+    },
+    {
+      "customer_client.id": 1808000050,
+      "customer_client.descriptive_name": "Test Client",
+      "customer_client.manager": false,
+      "customer_client.test_account": true,
+      "customer_client.status": "CLOSED"
+    }
+  ],
+  "campaigns": [
+    {
+      "customer_id": "1808000050",
+      "result": [
+        {
+          "customer.id": 1808000050,
+          "customer.descriptive_name": "Test Client",
+          "campaign.id": 24602730371,
+          "campaign.name": "Search-1",
+          "campaign.status": "ENABLED",
+          "campaign.advertising_channel_type": "SEARCH",
+          "campaign.bidding_strategy_type": "MAXIMIZE_CONVERSIONS",
+          "campaign_budget.amount_micros": 100000000,
+          "metrics.impressions": 0,
+          "metrics.clicks": 0,
+          "metrics.cost_micros": 0,
+          "metrics.conversions": 0.0,
+          "metrics.ctr": 0.0,
+          "metrics.average_cpc": 0.0
+        }
+      ]
+    }
+  ]
+}

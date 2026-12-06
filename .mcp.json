@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "google-ads": {
+      "command": "/Users/ajith.mm/.local/bin/google-ads-mcp",
+      "args": [],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "numeric-datum-516917-n6",
+        "GOOGLE_ADS_LOGIN_CUSTOMER_ID": "3588204647"
+      }
+    }
+  }
+}
