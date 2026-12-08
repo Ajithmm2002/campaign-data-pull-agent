@@ -10,7 +10,8 @@ Claude Code connects to Google's official **Google Ads MCP server**
 | `.mcp.json` | The MCP config Claude Code loads in this folder (google-ads server over stdio) |
 | `.mcp.example.json` | The same config with placeholders, for reuse |
 | `scripts/adc_login.py` | One-time Google OAuth sign-in (Ads + Cloud scopes) that writes Application Default Credentials |
-| `scripts/pull_campaigns.py` | Runs the pull through the MCP server outside Claude, for repeatable output |
+| `scripts/gemini_agent.py` | Terminal agent. Gemini calls the Google Ads MCP and saves the pull |
+| `scripts/pull_campaigns.py` | Runs the same pull with fixed tool calls, no model |
 | `output/campaigns.csv`, `output/campaigns.json` | Pulled data |
 
 ## Setup
@@ -35,8 +36,18 @@ Claude Code connects to Google's official **Google Ads MCP server**
    ```
    This writes `~/.config/gcloud/application_default_credentials.json`. Running `gcloud auth application-default login --scopes=https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform --client-id-file=client_secret.json` does the same thing.
 4. **Configure the server.** Copy `.mcp.example.json` to `.mcp.json` and fill in your project ID and manager (MCC) ID. No developer token is needed: Google retired them on 2026-09-09.
-5. **Run the agent.** Open Claude Code in this folder, approve the `google-ads` server, and ask it:
-   > List my accessible Google Ads accounts, then pull all campaigns for the client accounts under my manager account, with budget and last-30-day metrics.
+5. **Run the agent in a terminal.** It uses Gemini (`gemini-4-neon`) and does not use Cursor.
+   ```bash
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   .venv/bin/python scripts/gemini_agent.py
+   ```
+   Create a key at https://aistudio.google.com/apikey, then:
+   ```bash
+   export GEMINI_API_KEY=your-key
+   .venv/bin/python scripts/gemini_agent.py
+   ```
+   Set `GEMINI_MODEL` to pick another Gemini model. The default is `gemini-3.5-flash-lite`.
 
 ## Tools the agent uses
 

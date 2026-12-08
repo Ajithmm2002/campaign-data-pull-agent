@@ -5,41 +5,53 @@
   ],
   "clients": [
     {
-      "customer_client.id": 3588204647,
-      "customer_client.descriptive_name": "Test Business",
-      "customer_client.manager": true,
-      "customer_client.test_account": true,
-      "customer_client.status": "CLOSED"
+      "customerClient": {
+        "descriptiveName": "Test Business",
+        "manager": true,
+        "status": "CLOSED",
+        "id": 3588204647,
+        "testAccount": true
+      }
     },
     {
-      "customer_client.id": 1808000050,
-      "customer_client.descriptive_name": "Test Client",
-      "customer_client.manager": false,
-      "customer_client.test_account": true,
-      "customer_client.status": "CLOSED"
+      "customerClient": {
+        "testAccount": true,
+        "status": "CLOSED",
+        "manager": false,
+        "id": 1808000050,
+        "descriptiveName": "Test Client"
+      }
     }
   ],
   "campaigns": [
     {
-      "customer_id": "1808000050",
       "result": [
         {
-          "customer.id": 1808000050,
-          "customer.descriptive_name": "Test Client",
-          "campaign.id": 24602730371,
-          "campaign.name": "Search-1",
-          "campaign.status": "ENABLED",
-          "campaign.advertising_channel_type": "SEARCH",
-          "campaign.bidding_strategy_type": "MAXIMIZE_CONVERSIONS",
-          "campaign_budget.amount_micros": 100000000,
-          "metrics.impressions": 0,
-          "metrics.clicks": 0,
-          "metrics.cost_micros": 0,
-          "metrics.conversions": 0.0,
-          "metrics.ctr": 0.0,
-          "metrics.average_cpc": 0.0
+          "customer": {
+            "id": "1808000050",
+            "descriptiveName": "Test Client"
+          },
+          "campaign": {
+            "id": "24602730371",
+            "advertisingChannelType": "SEARCH",
+            "status": "ENABLED",
+            "biddingStrategyType": "MAXIMIZE_CONVERSIONS",
+            "name": "Search-1"
+          },
+          "campaignBudget": {
+            "amountMicros": "100000000"
+          },
+          "metrics": {
+            "costMicros": 0,
+            "ctr": 0,
+            "conversions": 0,
+            "clicks": 0,
+            "impressions": 0,
+            "averageCpc": 0
+          }
         }
-      ]
+      ],
+      "customer_id": "1808000050"
     }
   ]
 }
