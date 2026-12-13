@@ -11,6 +11,7 @@ Claude Code connects to Google's official **Google Ads MCP server**
 | `.mcp.example.json` | The same config with placeholders, for reuse |
 | `scripts/adc_login.py` | One-time Google OAuth sign-in (Ads + Cloud scopes) that writes Application Default Credentials |
 | `scripts/gemini_agent.py` | Terminal agent. Gemini calls the Google Ads MCP and saves the pull |
+| `google_ads_agent/` | Google ADK agent. Open it in `adk web` |
 | `scripts/pull_campaigns.py` | Runs the same pull with fixed tool calls, no model |
 | `output/campaigns.csv`, `output/campaigns.json` | Pulled data |
 
@@ -36,13 +37,19 @@ Claude Code connects to Google's official **Google Ads MCP server**
    ```
    This writes `~/.config/gcloud/application_default_credentials.json`. Running `gcloud auth application-default login --scopes=https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform --client-id-file=client_secret.json` does the same thing.
 4. **Configure the server.** Copy `.mcp.example.json` to `.mcp.json` and fill in your project ID and manager (MCC) ID. No developer token is needed: Google retired them on 2026-09-09.
-5. **Run the agent in a terminal.** It uses Gemini (`gemini-4-neon`) and does not use Cursor.
+5. **Install Python deps.**
    ```bash
    python3 -m venv .venv
    .venv/bin/pip install -r requirements.txt
-   .venv/bin/python scripts/gemini_agent.py
    ```
-   Create a key at https://aistudio.google.com/apikey, then:
+6. **Run in Google ADK (browser UI).** Create a Gemini key at https://aistudio.google.com/apikey, then:
+   ```bash
+   cp google_ads_agent/.env.example google_ads_agent/.env
+   # put the key in google_ads_agent/.env as GOOGLE_API_KEY=...
+   .venv/bin/adk web
+   ```
+   Open http://127.0.0.1:8000, select **google_ads_agent**, and ask for campaigns.
+7. **Or run the terminal agent.**
    ```bash
    export GEMINI_API_KEY=your-key
    .venv/bin/python scripts/gemini_agent.py

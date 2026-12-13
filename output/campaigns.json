@@ -1,57 +1,52 @@
 {
   "accessible": [
-    "5673051621",
-    "3588204647"
+    "3588204647",
+    "1808000050"
   ],
   "clients": [
     {
-      "customerClient": {
-        "descriptiveName": "Test Business",
-        "manager": true,
-        "status": "CLOSED",
+      "customer_client": {
         "id": 3588204647,
-        "testAccount": true
+        "status": "CLOSED",
+        "manager": true,
+        "descriptive_name": "Test Business",
+        "test_account": true
       }
     },
     {
-      "customerClient": {
-        "testAccount": true,
-        "status": "CLOSED",
+      "customer_client": {
         "manager": false,
-        "id": 1808000050,
-        "descriptiveName": "Test Client"
+        "test_account": true,
+        "status": "CLOSED",
+        "descriptive_name": "Test Client",
+        "id": 1808000050
       }
     }
   ],
   "campaigns": [
     {
-      "result": [
-        {
-          "customer": {
-            "id": "1808000050",
-            "descriptiveName": "Test Client"
-          },
-          "campaign": {
-            "id": "24602730371",
-            "advertisingChannelType": "SEARCH",
-            "status": "ENABLED",
-            "biddingStrategyType": "MAXIMIZE_CONVERSIONS",
-            "name": "Search-1"
-          },
-          "campaignBudget": {
-            "amountMicros": "100000000"
-          },
-          "metrics": {
-            "costMicros": 0,
-            "ctr": 0,
-            "conversions": 0,
-            "clicks": 0,
-            "impressions": 0,
-            "averageCpc": 0
-          }
-        }
-      ],
-      "customer_id": "1808000050"
+      "campaign": {
+        "id": 24602730371,
+        "bidding_strategy_type": "MAXIMIZE_CONVERSIONS",
+        "advertising_channel_type": "SEARCH",
+        "name": "Search-1",
+        "status": "ENABLED"
+      },
+      "campaign_budget": {
+        "amount_micros": 100000000
+      },
+      "metrics": {
+        "clicks": 0,
+        "cost_micros": 0,
+        "conversions": 0,
+        "average_cpc": 0,
+        "ctr": 0,
+        "impressions": 0
+      },
+      "customer": {
+        "descriptive_name": "Test Client",
+        "id": 1808000050
+      }
     }
   ]
 }
